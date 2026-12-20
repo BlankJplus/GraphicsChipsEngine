@@ -1,0 +1,14 @@
+{
+    "nome":"GraphicsChips",
+    "description":"ABI-C for build engines",
+    "version-string":"0.0.0",
+    "license":"Apache-2.0",
+    "dependecies":[
+        "opencolorio",
+        "openimageio",
+        "alembic",
+        "ktx",
+        "spirv-cross",
+        "fastgltf"
+    ]
+}
