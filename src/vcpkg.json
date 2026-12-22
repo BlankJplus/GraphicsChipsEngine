@@ -1,11 +1,17 @@
 {
-    "nome":"GraphicsChips",
+    "name":"graphics-chips",
     "description":"ABI-C for build engines",
-    "version-string":"0.0.0",
+    "version-string":"0.1.0",
     "license":"Apache-2.0",
-    "dependecies":[
+    "dependencies":[
         "opencolorio",
         "openimageio",
+        {
+            "name":"openvdb",
+            "features":[
+                "nanovdb"
+            ]
+        },
         "alembic",
         "ktx",
         "spirv-cross",
