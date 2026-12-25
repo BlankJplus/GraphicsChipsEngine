@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.28)
 
-project(GraphicsChipsEngine LANGUAGES CXX CUDA)
+project(graphicschips LANGUAGES CXX CUDA)
 
 set(CMAKE_CXX_STANDARD 20)
 
@@ -16,10 +16,11 @@ set(CMAKE_CUDA_STANDARD_REQUIRED ON)
 
 set(CMAKE_CUDA_EXTENSIONS OFF)
 
-set(CMAKE_CUDA_ARCHITECTURES 75 CACHE STRING "Architecture Turing")
+set(CMAKE_CUDA_ARCHITECTURES 75 CACHE STRING "Architecture Turing" FORCE)
 
 set(SOURCE
     graphichips.cpp
+    graphichips.cu
 )
 
 add_library(wgpu_native STATIC IMPORTED GLOBAL)
@@ -49,7 +50,7 @@ find_package(spirv_cross_core CONFIG REQUIRED)
 
 find_package(spirv_cross_glsl CONFIG REQUIRED)
 
-add_library(${PROJECT_NAME} SHARED ${SOURCE})
+add_library(${PROJECT_NAME} STATIC ${SOURCE})
 
 target_link_libraries(${PROJECT_NAME} PRIVATE CUDA::cudart)
 
@@ -79,4 +80,7 @@ target_include_directories(${PROJECT_NAME} PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/.
 
 target_compile_definitions(${PROJECT_NAME} PRIVATE NANOVDB_USE_CUDA)
 
-target_compile_options(${PROJECT_NAME} PRIVATE -Wall -Wextra -Werror -Wno-unused-parameter)
+target_compile_options(${PROJECT_NAME} PRIVATE 
+    $<$<COMPILE_LANGUAGE:CXX>:-Wall;-Wextra;-Werror;-Wno-unused-parameter>
+    $<$<COMPILE_LANGUAGE:CUDA>:-Xcompiler=-Wall,-Wextra,-Werror,-Wno-unused-parameter>    
+)
